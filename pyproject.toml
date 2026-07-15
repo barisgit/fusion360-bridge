@@ -19,3 +19,4 @@ packages = ["src/fusion360_bridge"]
 
 [tool.hatch.build.targets.wheel.force-include]
 "addin/FusionBridge" = "fusion360_bridge/addin/FusionBridge"
+".agents/skills/fusion360-cad" = "fusion360_bridge/skills/fusion360-cad"

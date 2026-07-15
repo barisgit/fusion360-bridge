@@ -7,7 +7,9 @@ Requires Fusion 360 running with the FusionBridge add-in active.
 """
 
 import base64
+import json
 import os
+from pathlib import Path
 
 import httpx
 from mcp.server.fastmcp import FastMCP
@@ -17,7 +19,98 @@ HOST = "http://127.0.0.1:7654"
 _STATE_HOME = os.environ.get("XDG_STATE_HOME") or os.path.expanduser("~/.local/state")
 SECRET_PATH = os.path.join(_STATE_HOME, "fusion-bridge", "secret")
 
-mcp = FastMCP("fusion360")
+SKILL_NAME = "fusion360-cad"
+SKILL_DESCRIPTION = (
+    "Use when controlling Fusion 360 through FusionBridge to inspect, create, "
+    "edit, or validate CAD; manage components, bodies, parameters, materials, "
+    "and sections; or capture viewport evidence. Skip ordinary bridge source-code "
+    "or documentation changes that do not operate on a live Fusion design."
+)
+
+mcp = FastMCP(
+    "fusion360",
+    instructions=(
+        "A workflow skill for these tools is available at "
+        "skill://fusion360-cad/SKILL.md."
+    ),
+)
+
+
+def _read_skill_file(relative_path: str) -> str:
+    """Read the bundled skill in an installed wheel or a source checkout."""
+    candidates = (
+        Path(__file__).resolve().parent / "skills" / SKILL_NAME,
+        Path(__file__).resolve().parents[2] / ".agents" / "skills" / SKILL_NAME,
+    )
+    for root in candidates:
+        path = root / relative_path
+        if path.is_file():
+            return path.read_text(encoding="utf-8")
+    raise RuntimeError(f"Bundled {SKILL_NAME} skill file is missing: {relative_path}")
+
+
+@mcp.resource(
+    "skill://index.json",
+    name="skill-index",
+    description="Agent Skills served by Fusion 360 Bridge.",
+    mime_type="application/json",
+)
+def fusion_skill_index() -> str:
+    """Enumerate skills using the draft MCP Skills Extension index."""
+    return json.dumps(
+        {
+            "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+            "skills": [
+                {
+                    "name": SKILL_NAME,
+                    "type": "skill-md",
+                    "description": SKILL_DESCRIPTION,
+                    "url": f"skill://{SKILL_NAME}/SKILL.md",
+                }
+            ],
+        }
+    )
+
+
+@mcp.resource(
+    f"skill://{SKILL_NAME}/SKILL.md",
+    name=SKILL_NAME,
+    description=SKILL_DESCRIPTION,
+    mime_type="text/markdown",
+)
+def fusion360_cad_skill() -> str:
+    """Return the Fusion 360 CAD workflow skill."""
+    return _read_skill_file("SKILL.md")
+
+
+@mcp.resource(
+    f"skill://{SKILL_NAME}/references/bridge-tools.md",
+    name="fusion360-cad-bridge-tools",
+    mime_type="text/markdown",
+)
+def fusion360_cad_bridge_tools_reference() -> str:
+    """Return the exact FusionBridge tool workflow."""
+    return _read_skill_file("references/bridge-tools.md")
+
+
+@mcp.resource(
+    f"skill://{SKILL_NAME}/references/modeling.md",
+    name="fusion360-cad-modeling",
+    mime_type="text/markdown",
+)
+def fusion360_cad_modeling_reference() -> str:
+    """Return detailed Fusion modeling guidance."""
+    return _read_skill_file("references/modeling.md")
+
+
+@mcp.resource(
+    f"skill://{SKILL_NAME}/references/validation-and-evidence.md",
+    name="fusion360-cad-validation-and-evidence",
+    mime_type="text/markdown",
+)
+def fusion360_cad_validation_reference() -> str:
+    """Return detailed validation and screenshot guidance."""
+    return _read_skill_file("references/validation-and-evidence.md")
 
 
 def _headers():

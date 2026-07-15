@@ -1,0 +1,23 @@
+PASS  seven-part assembly hierarchy: Compound gear 1, Compound gear 2, Compound gear 3, Gearbox housing, Input rotor, Motor, Output gear and shaft
+PASS  motor can is 12 x 10 x 15 mm: (12.0, 10.0, 15.0)
+PASS  front plate is 12 x 10 mm: (12.0, 10.0, 0.7)
+PASS  output bearing boss is 4 mm diameter: (4.0, 4.0, 1.4)
+PASS  output is a 3 mm x 9 mm D-shaft: (2.5, 2.998, 9.0)
+PASS  published four-stage ratio: 29.8609:1
+PASS  stage 1 center spacing: 2.614 mm (0.029 mm radial allowance)
+PASS  stage 2 center spacing: 2.614 mm (0.029 mm radial allowance)
+PASS  stage 3 center spacing: 2.673 mm (0.033 mm radial allowance)
+PASS  stage 4 center spacing: 2.673 mm (0.033 mm radial allowance)
+PASS  stage 1 has no solid interference: 0 result(s)
+PASS  stage 2 has no solid interference: 0 result(s)
+PASS  stage 3 has no solid interference: 0 result(s)
+PASS  stage 4 has no solid interference: 0 result(s)
+PASS  Motor clears fixed housing: 0 result(s), 0.000000 mm^3
+PASS  Input rotor clears fixed housing: 0 result(s), 0.000000 mm^3
+PASS  Compound gear 1 clears fixed housing: 0 result(s), 0.000000 mm^3
+PASS  Compound gear 2 clears fixed housing: 0 result(s), 0.000000 mm^3
+PASS  Compound gear 3 clears fixed housing: 0 result(s), 0.000000 mm^3
+PASS  Output gear and shaft clears fixed housing: 0 result(s), 0.000000 mm^3
+PASS  longitudinal section analysis exists: 1 analysis object(s)
+
+RESULT: PASS
