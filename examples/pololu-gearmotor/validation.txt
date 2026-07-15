@@ -1,23 +1,45 @@
-PASS  seven-part assembly hierarchy: Compound gear 1, Compound gear 2, Compound gear 3, Gearbox housing, Input rotor, Motor, Output gear and shaft
+PASS  seven-part, 34-body assembly hierarchy: {'Motor': 8, 'Gearbox housing': 10, 'Input rotor': 4, 'Compound gear 1': 3, 'Compound gear 2': 3, 'Compound gear 3': 3, 'Output gear and shaft': 3}
+PASS  root component owns no loose bodies: 0 body(s)
+PASS  all occurrences remain at the authored origin: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+PASS  two segmented tie spacers occupy each plate bay: Front-middle gearbox spacer 1, Front-middle gearbox spacer 2, Middle-rear gearbox spacer 1, Middle-rear gearbox spacer 2
+PASS  tie spacers stop at plate faces instead of crossing the middle plate: {'Front-middle gearbox spacer 1': (0.7, 3.9), 'Front-middle gearbox spacer 2': (0.7, 3.9), 'Middle-rear gearbox spacer 1': (4.6, 8.3), 'Middle-rear gearbox spacer 2': (4.6, 8.3)}
+PASS  tie spacers have no solid overlap with any gearbox plate: 0 interference results
+PASS  eight published external parameters: {'gearboxHeight': 10.0, 'gearboxLength': 9.0, 'gearboxWidth': 12.0, 'motorLength': 15.0, 'outputShaftDiameter': 3.0, 'outputShaftLength': 9.0, 'rearShaftDiameter': 1.0, 'rearShaftLength': 4.5}
 PASS  motor can is 12 x 10 x 15 mm: (12.0, 10.0, 15.0)
-PASS  front plate is 12 x 10 mm: (12.0, 10.0, 0.7)
+PASS  front plate is 12 x 10 x 0.7 mm: (12.0, 10.0, 0.7)
 PASS  output bearing boss is 4 mm diameter: (4.0, 4.0, 1.4)
-PASS  output is a 3 mm x 9 mm D-shaft: (2.5, 2.998, 9.0)
+PASS  output is a 3 mm x 9 mm D-shaft with 2.5 mm flat: (2.5, 2.998, 9.0)
+PASS  continuous 1 mm motor shaft preserves 4.5 mm rear extension: diameter 1.000 mm, extension 4.500 mm
+PASS  motor can is a hollow shell, not a solid block: 414.868 mm^3
 PASS  published four-stage ratio: 29.8609:1
 PASS  stage 1 center spacing: 2.614 mm (0.029 mm radial allowance)
+PASS  stage 1 has full axial mesh overlap: 1.200 mm
+PASS  stage 1 has positive solid tooth clearance: 0 interference result(s), 0.019 mm minimum
 PASS  stage 2 center spacing: 2.614 mm (0.029 mm radial allowance)
+PASS  stage 2 has full axial mesh overlap: 1.200 mm
+PASS  stage 2 has positive solid tooth clearance: 0 interference result(s), 0.019 mm minimum
 PASS  stage 3 center spacing: 2.673 mm (0.033 mm radial allowance)
+PASS  stage 3 has full axial mesh overlap: 1.100 mm
+PASS  stage 3 has positive solid tooth clearance: 0 interference result(s), 0.019 mm minimum
 PASS  stage 4 center spacing: 2.673 mm (0.033 mm radial allowance)
-PASS  stage 1 has no solid interference: 0 result(s)
-PASS  stage 2 has no solid interference: 0 result(s)
-PASS  stage 3 has no solid interference: 0 result(s)
-PASS  stage 4 has no solid interference: 0 result(s)
-PASS  Motor clears fixed housing: 0 result(s), 0.000000 mm^3
-PASS  Input rotor clears fixed housing: 0 result(s), 0.000000 mm^3
-PASS  Compound gear 1 clears fixed housing: 0 result(s), 0.000000 mm^3
-PASS  Compound gear 2 clears fixed housing: 0 result(s), 0.000000 mm^3
-PASS  Compound gear 3 clears fixed housing: 0 result(s), 0.000000 mm^3
-PASS  Output gear and shaft clears fixed housing: 0 result(s), 0.000000 mm^3
-PASS  longitudinal section analysis exists: 1 analysis object(s)
+PASS  stage 4 has full axial mesh overlap: 1.100 mm
+PASS  stage 4 has positive solid tooth clearance: 0 interference result(s), 0.020 mm minimum
+PASS  Compound shaft 1 reaches middle and rear plates: 3.900 to 9.000 mm
+PASS  Compound shaft 2 reaches middle plate: 2.500 to 6.100 mm
+PASS  Compound shaft 3 reaches front and middle plates: 0.000 to 4.600 mm
+PASS  3 mm D output shaft clears Front gearbox plate: 0.100 mm radial clearance
+PASS  Continuous 1 mm motor shaft clears Rear gearbox plate: 0.100 mm radial clearance
+PASS  Continuous 1 mm motor shaft clears 15 mm motor can: 0.150 mm radial clearance
+PASS  Continuous 1 mm motor shaft clears Black rear cap: 0.150 mm radial clearance
+PASS  Compound shaft 1 clears Middle gearbox plate: 0.100 mm radial clearance
+PASS  Compound shaft 1 clears Rear gearbox plate: 0.100 mm radial clearance
+PASS  Compound shaft 2 clears Middle gearbox plate: 0.100 mm radial clearance
+PASS  Compound shaft 3 clears Front gearbox plate: 0.100 mm radial clearance
+PASS  Compound shaft 3 clears Middle gearbox plate: 0.100 mm radial clearance
+PASS  all component pairs are free of solid interference: 0 result(s) across 21 pair checks
+PASS  one named longitudinal section analysis exists: 1 analysis object(s)
+PASS  all components and bodies are restored visible
+PASS  section analysis is off in restored hero view
+PASS  no active selection obscures the final view
 
 RESULT: PASS
